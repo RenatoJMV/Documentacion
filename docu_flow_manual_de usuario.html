@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Manual práctico y visual para usuarios sin conocimientos técnicos — DocuFlow" />
+  <title>DocuFlow — Manual práctico (para usuarios sin experiencia)</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{--brand:#007bff;--muted:#6c757d}
+    body{font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;line-height:1.6;color:#263238}
+    header{background:linear-gradient(90deg, rgba(0,123,255,0.06), rgba(0,86,179,0.02));padding:1.25rem;border-bottom:1px solid rgba(0,0,0,0.04)}
+    .hero{display:flex;justify-content:space-between;align-items:center}
+    .card-plain{border:1px solid #eef3ff;background:#fff;padding:1rem;border-radius:8px}
+    .placeholder-img{background:#f6f9ff;border:2px dashed rgba(0,123,255,0.15);height:160px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:6px;font-weight:600}
+    .small-muted{color:var(--muted);font-size:0.95rem}
+    .step-num{width:36px;height:36px;border-radius:50%;background:var(--brand);color:white;display:inline-flex;align-items:center;justify-content:center;margin-right:.6rem}
+    .hint{background:#f7fbff;border-left:4px solid var(--brand);padding:.6rem;border-radius:6px}
+    main{padding:1.25rem}
+    h2.h5{margin-bottom:0}
+    #backToTop{position:fixed;right:1rem;bottom:1.25rem;display:none}
+    @media print{#backToTop,.no-print{display:none}}
+    .lead-in{font-size:1rem;color:#37474f}
+  </style>
+</head>
+<body>
+
+  <header class="mb-3">
+    <div class="container hero">
+      <div>
+        <h1 class="h3 mb-0">Manual práctico — DocuFlow</h1>
+        <div class="small-muted">Instrucciones claras y pasos visuales para cualquier persona</div>
+      </div>
+      <div class="text-end">
+        <div class="badge bg-primary">Usuario final</div>
+        <div class="small-muted mt-1">Credenciales demo: <strong>estudiante</strong> / <strong>123456</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="mb-4">
+      <h2 class="h5">Resumen — ¿Qué es DocuFlow?</h2>
+      <p class="lead-in">DocuFlow es una página web para almacenar, compartir y colaborar sobre documentos de forma segura. Permite a equipos guardar archivos, comentar sobre ellos, asignar tareas relacionadas a documentos y llevar un registro (historial) de lo que sucede.</p>
+      <p class="small-muted">Este manual muestra, en lenguaje sencillo, las funciones principales y cómo usarlas paso a paso.</p>
+    </section>
+
+    <section class="mb-4">
+      <h2 class="h5">Qué puedes hacer en DocuFlow</h2>
+      <ul>
+        <li><strong>Subir archivos:</strong> guarda documentos (PDF, Word, Excel, imágenes) en la nube para que otros los vean.</li>
+        <li><strong>Ver y descargar:</strong> abre archivos en el navegador o descárgalos a tu equipo.</li>
+        <li><strong>Comentar y crear tareas:</strong> deja notas sobre un archivo o crea tareas asignadas a personas.</li>
+        <li><strong>Control de acceso:</strong> quienes vean o editen cada archivo depende de los permisos que tenga cada usuario.</li>
+        <li><strong>Historial (logs):</strong> revisa quién hizo qué y cuándo, útil para auditoría o resolver dudas.</li>
+      </ul>
+    </section>
+
+    <section id="quickstart" class="mb-4">
+      <h2 class="h5">Inicio rápido — 5 pasos</h2>
+      <p class="small-muted">Sigue estos pasos para comenzar en menos de 5 minutos.</p>
+      <ol>
+        <li><strong>Abrir la página</strong>: en tu navegador abre <em>index.html</em> o la URL del sitio.</li>
+        <li><strong>Iniciar sesión</strong>: escribe el usuario y la contraseña. Pulsa el botón para entrar.</li>
+        <li><strong>Revisa el Dashboard</strong>: encontrarás números y archivos recientes. No necesitas entender todo, busca lo que necesites.</li>
+        <li><strong>Sube un archivo</strong>: ve a la sección "Archivos" y sube uno (arrastrando o seleccionando).</li>
+        <li><strong>Comenta y comparte</strong>: abre el archivo y añade un comentario si quieres pedir cambios o asignar una tarea.</li>
+      </ol>
+      <div class="hint mt-2">Si algo falla, toma una foto o captura de pantalla de la ventana y escribe brevemente qué estabas haciendo; eso ayuda al soporte a resolverlo más rápido.</div>
+    </section>
+
+    <section id="login" class="mb-4">
+      <h2 class="h5">1) Entrar al sistema (paso a paso)</h2>
+      <p class="lead-in">Sigue estos pasos para iniciar sesión de forma segura y comenzar a usar DocuFlow.</p>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-7">
+          <ol>
+            <li><strong>Abrir la página</strong>: abre la dirección del sitio en tu navegador.</li>
+            <li><strong>Ingresar credenciales</strong>: escribe tu usuario y contraseña. (Demo: <code>estudiante / 123456</code>).</li>
+            <li><strong>Entrar</strong>: pulsa el botón <em>Entrar</em>. Si las credenciales son correctas verás la página principal.</li>
+            <li><strong>Cerrar sesión</strong>: cuando termines, usa <em>Logout</em> para cerrar la sesión y proteger tu cuenta.</li>
+          </ol>
+
+          <h6 class="mt-3">Consejos prácticos</h6>
+          <ul>
+            <li>No compartas tu contraseña con nadie.</li>
+            <li>Si usas un equipo público, siempre cierra sesión al acabar.</li>
+            <li>Si olvidaste la contraseña, contacta al equipo de soporte con tu nombre de usuario.</li>
+          </ul>
+        </div>
+        <div class="col-md-5">
+          <div class="placeholder-img">1280×720</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard-simple" class="mb-4">
+      <h2 class="h5">2) Dashboard — entender lo esencial</h2>
+      <p class="lead-in">El dashboard es la primera pantalla que ves después de entrar. Está pensado para mostrar lo más importante rápidamente.</p>
+      <div class="row g-3 mt-2">
+        <div class="col-lg-8">
+          <p><strong>Elementos principales:</strong></p>
+          <ul>
+            <li><strong>Tarjetas resumen:</strong> muestran valores totales como número de archivos o comentarios.</li>
+            <li><strong>Actividad reciente:</strong> lista con las acciones más recientes (subidas, comentarios).</li>
+            <li><strong>Accesos rápidos:</strong> botones que te llevan a subir archivos o a la sección de comentarios.</li>
+          </ul>
+
+          <h6 class="mt-2">Cómo usarlo</h6>
+          <ol>
+            <li>Si buscas un archivo reciente, búscalo en la lista y haz clic para abrirlo.</li>
+            <li>Si necesitas un reporte, usa el botón "Exportar" o "Descargar reporte" en la tarjeta correspondiente.</li>
+            <li>Si ves un número alto en "Comentarios pendientes", abre la sección de comentarios para revisarlos.</li>
+          </ol>
+        </div>
+        <div class="col-lg-4">
+          <div class="placeholder-img">1280×720</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="files-simple" class="mb-4">
+      <h2 class="h5">3) Subir y gestionar archivos</h2>
+      <p class="lead-in">En esta sección aprenderás a subir, ver, descargar y eliminar archivos de forma segura.</p>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-6">
+          <h6>Cómo subir un archivo</h6>
+          <ol>
+            <li>Ve a la sección "Archivos" desde el menú principal.</li>
+            <li>Encuentra el área donde puedes arrastrar archivos o el botón <em>Seleccionar archivo</em>.</li>
+            <li>Arrastra el archivo desde tu computadora a esa área, o haz clic para elegirlo.</li>
+            <li>Espera a que el sistema muestre el mensaje de "Subida completada".</li>
+          </ol>
+
+          <h6 class="mt-3">Ver o descargar</h6>
+          <ol>
+            <li>En la lista, haz clic en el nombre del archivo para abrir la vista previa si está disponible.</li>
+            <li>Para descargar, pulsa el icono o botón de "Descargar".</li>
+          </ol>
+
+          <h6 class="mt-3">Eliminar</h6>
+          <p class="small-muted">Pulsa "Eliminar" junto al archivo. El sistema te pedirá confirmar para evitar borrados accidentales.</p>
+
+          <h6 class="mt-3">Buenas prácticas</h6>
+          <ul>
+            <li>Usa nombres claros y consistentes: por ejemplo <code>Informe_Proyecto_Marzo_v1.pdf</code>.</li>
+            <li>Si subes versiones nuevas, añade la fecha o versión en el nombre del archivo.</li>
+            <li>Si un archivo es sensible, avisa al administrador para aplicar permisos adecuados.</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <div class="placeholder-img">1280×720</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments-simple" class="mb-4">
+      <h2 class="h5">4) Comentarios y tareas</h2>
+      <p class="lead-in">Los comentarios permiten conversar sobre un archivo sin salir de la plataforma. También puedes convertir un comentario en una tarea asignada.</p>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-7">
+          <h6>Crear un comentario</h6>
+          <ol>
+            <li>Abre el archivo que quieres comentar.</li>
+            <li>Haz clic en la pestaña o panel "Comentarios".</li>
+            <li>Escribe tu mensaje y pulsa "Enviar".</li>
+            <li>Si quieres que sea una tarea, marca la opción "Marcar como tarea" y asigna a una persona.</li>
+          </ol>
+
+          <h6 class="mt-3">Editar y eliminar</h6>
+          <p class="small-muted">Puedes editar o eliminar tus comentarios. Si no aparece esa opción puede que no tengas permiso para hacerlo.</p>
+
+          <h6 class="mt-3">Consejos para comentarios útiles</h6>
+          <ul>
+            <li>Usa frases cortas y directas: por ejemplo "Corregir tabla 2".</li>
+            <li>Si asignas una tarea, incluye una fecha límite clara.</li>
+            <li>Menciona a la persona usando su nombre si es necesario para llamar su atención.</li>
+          </ul>
+        </div>
+        <div class="col-md-5">
+          <div class="placeholder-img">1280×720</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charts-images" class="mb-4">
+      <h2 class="h5">Sección de gráficos (espacios reservados)</h2>
+      <p class="lead-in">En esta sección hay espacios para gráficos que muestran actividad, tipos de archivo y uso de almacenamiento.</p>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-4">
+          <div class="card p-2">
+            <div class="small-muted mb-2">Actividad (líneas)</div>
+            <div class="placeholder-img">900×300</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-2">
+            <div class="small-muted mb-2">Tipos de archivo (barras)</div>
+            <div class="placeholder-img">900×300</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-2">
+            <div class="small-muted mb-2">Uso de almacenamiento (torta)</div>
+            <div class="placeholder-img">900×300</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="small-muted mt-3">Estos espacios están listos para insertar capturas o imágenes de alta resolución que muestren en tiempo real los gráficos del sistema.</p>
+    </section>
+    <section id="support" class="mb-4">
+      <p class="small-muted">Contacto de soporte: <strong>soporte@docuflow.example.com</strong></p>
+    </section>
+
+    <footer class="mt-4 small-muted">DocuFlow — Manual práctico • Preparado para presentación de avance • Versión 1.0</footer>
+  </main>
+
+  <button id="backToTop" class="btn btn-primary btn-lg rounded-circle" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=> backToTop.style.display = window.scrollY>240 ? 'block' : 'none');
+    backToTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>
