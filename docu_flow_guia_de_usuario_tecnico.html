@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Guía de usuario - DocuFlow. Manual completo, instalación, tutoriales y solución de problemas." />
+  <meta name="author" content="DocuFlow Team" />
+  <title>DocuFlow — Guía de Usuario</title>
+
+  <!-- Bootstrap 5.3.2 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+
+  <style>
+    :root{
+      --brand:#007bff;
+      --brand-dark:#0056b3;
+      --muted:#6c757d;
+      --sidebar-width:280px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+    /* Sidebar */
+    .sidebar{
+      width:var(--sidebar-width);
+      position:fixed;
+      top:0;left:0;bottom:0;
+      padding:1rem 0.75rem;
+      background:linear-gradient(180deg, rgba(0,123,255,0.06), rgba(0,86,179,0.03));
+      border-right:1px solid rgba(0,0,0,0.05);
+      overflow:auto;
+    }
+    .sidebar .nav-link{color:var(--brand-dark);}
+    .sidebar .logo{font-weight:700;color:var(--brand);}
+    main{margin-left:var(--sidebar-width);padding:2rem;}
+
+    /* Responsive */
+    @media (max-width:991px){
+      .sidebar{position:relative;width:100%;height:auto;border-right:0}
+      main{margin-left:0;padding:1rem}
+    }
+
+    /* Cards and highlights */
+    .hint{background:#f7fbff;border-left:4px solid var(--brand);padding:0.75rem;border-radius:6px}
+    .warning{background:#fff4e5;border-left:4px solid #ff8c00;padding:0.75rem;border-radius:6px}
+
+    /* Back to top */
+    #backToTop{position:fixed;right:1rem;bottom:1.25rem;z-index:1050;display:none}
+
+    /* Print optimization */
+    @media print{
+      .sidebar, .btn, .no-print, nav, footer, #backToTop, .toast{display:none !important}
+      main{margin:0;padding:0}
+      body{color:#000;background:#fff}
+    }
+
+    /* Collapsible section header tweak */
+    .section-heading{display:flex;justify-content:space-between;align-items:center}
+
+    /* Table responsive */
+    .example-table{font-size:0.95rem}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar d-flex flex-column">
+    <div class="px-2 mb-3">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <div class="logo fs-4">DocuFlow</div>
+        <small class="text-muted">Guía de Usuario</small>
+      </div>
+      <p class="small muted">Sistema de gestión documental — Frontend: HTML5, CSS3, JS ES6+</p>
+      <div class="d-grid gap-2 mt-2">
+        <a class="btn btn-sm btn-outline-primary" id="downloadBtn" href="#">Descargar HTML</a>
+        <button class="btn btn-sm btn-outline-secondary no-print" id="printBtn"><i class="bi bi-printer"></i> Imprimir/Exportar PDF</button>
+      </div>
+    </div>
+
+    <nav class="nav flex-column px-2" aria-label="Índice de la guía">
+      <a class="nav-link" href="#portada">Portada</a>
+      <a class="nav-link" href="#indice">Índice</a>
+      <a class="nav-link" href="#introduccion">Introducción</a>
+      <a class="nav-link" href="#instalacion">Instalación y acceso</a>
+      <a class="nav-link" href="#auth">Autenticación</a>
+      <a class="nav-link" href="#dashboard">Dashboard</a>
+      <a class="nav-link" href="#files">Gestión de archivos</a>
+      <a class="nav-link" href="#comments">Sistema de comentarios</a>
+      <a class="nav-link" href="#logs">Logs de actividad</a>
+      <a class="nav-link" href="#permissions">Gestión de permisos</a>
+      <a class="nav-link" href="#tecnical">Información técnica</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-link" href="#troubleshoot">Solución de problemas</a>
+      <a class="nav-link" href="#contact">Contacto y soporte</a>
+    </nav>
+
+    <div class="mt-auto px-2 small muted">
+      <div>Demo: <strong>estudiante</strong> / <strong>123456</strong></div>
+      <div class="mt-2">Modo offline disponible • Responsive • SPA</div>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- Portada -->
+    <section id="portada" class="mb-5">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <h1 class="mb-1">Guía de Usuario — DocuFlow</h1>
+          <p class="muted">Versión de frontend: Demo • Backend: Spring Boot + Kotlin • Almacenamiento: Google Cloud Storage</p>
+        </div>
+        <div class="text-end">
+          <p class="mb-0">Fecha: <strong>2025</strong></p>
+          <p class="mb-0">Autor: <strong>Equipo DocuFlow</strong></p>
+        </div>
+      </div>
+      <hr>
+      <p class="lead">Esta guía explica paso a paso cómo instalar, usar y administrar DocuFlow. Está pensada para Administradores, Colaboradores y Usuarios regulares.</p>
+
+      <div class="row gy-3 mt-3">
+        <div class="col-lg-7">
+          <div class="card">
+            <div class="card-body">
+              <h5>Resumen rápido</h5>
+              <ul>
+                <li>Login demo: <code>estudiante</code> / <code>123456</code></li>
+                <li>Soporta subida de archivos, comentarios, tareas y permisos.</li>
+                <li>Modo offline para demostración con datos locales.</li>
+              </ul>
+              <div class="hint mt-2">Consejo: Abra esta guía desde su navegador y use el botón "Descargar HTML" para guardar una copia imprimible.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card">
+            <div class="card-body small">
+              <h6 class="mb-2">Capturas (placeholder)</h6>
+              <p class="muted">A continuación se describen las capturas que debería contener la guía. Sustituya por imágenes reales en <code>features/*/*.png</code>:</p>
+              <ol>
+                <li>login.png — Pantalla de inicio de sesión.</li>
+                <li>dashboard_overview.png — Vista principal del dashboard con gráficos.</li>
+                <li>files_list.png — Listado de archivos en vista tabla y cuadrícula.</li>
+                <li>file_preview.png — Previsualización de un PDF o imagen.</li>
+                <li>comments_thread.png — Hilo de comentarios y tareas.</li>
+                <li>permissions_panel.png — Gestión de roles y permisos.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Índice navegable -->
+    <section id="indice" class="mb-4">
+      <h2>Índice</h2>
+      <p class="small muted">Haga clic para navegar. Use la barra lateral para acceso rápido.</p>
+      <div class="list-group">
+        <a class="list-group-item list-group-item-action" href="#auth">1. Autenticación</a>
+        <a class="list-group-item list-group-item-action" href="#dashboard">2. Dashboard</a>
+        <a class="list-group-item list-group-item-action" href="#files">3. Gestión de archivos</a>
+        <a class="list-group-item list-group-item-action" href="#comments">4. Sistema de comentarios</a>
+        <a class="list-group-item list-group-item-action" href="#logs">5. Logs de actividad</a>
+        <a class="list-group-item list-group-item-action" href="#permissions">6. Gestión de permisos</a>
+        <a class="list-group-item list-group-item-action" href="#tecnical">Información técnica</a>
+        <a class="list-group-item list-group-item-action" href="#troubleshoot">Solución de problemas</a>
+      </div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="introduccion" class="mb-4">
+      <h2>Introducción</h2>
+      <p>DocuFlow es una plataforma modular para gestionar documentos, colaboraciones y trazabilidad. Está pensada para organizaciones que necesitan control de versiones, revisiones y auditoría de acciones.</p>
+      <p class="muted">Arquitectura relevante para este manual: Frontend SPA modular, Backend REST con JWT, almacenamiento de objetos en Google Cloud Storage y despliegue en Render/GitHub Pages.</p>
+    </section>
+
+    <!-- Instalación y acceso -->
+    <section id="instalacion" class="mb-4">
+      <h2>Instalación y acceso</h2>
+      <h5>Acceso rápido (demo)</h5>
+      <ol>
+        <li>Abra <code>index.html</code> en el navegador (o despliegue en GitHub Pages).</li>
+        <li>Credenciales demo: <code>estudiante</code> / <code>123456</code>.</li>
+        <li>Para entorno real, configure la variable <code>API_BASE_URL</code> en <code>shared/services/apiClient.js</code>.</li>
+      </ol>
+
+      <h5 class="mt-3">Despliegue recomendado</h5>
+      <ul>
+        <li>Frontend: GitHub Pages (static site)</li>
+        <li>Backend: Render (servicio container o web service)</li>
+        <li>Storage: Google Cloud Storage — configure buckets y credenciales en el backend</li>
+        <li>Base de datos: PostgreSQL</li>
+        <li>Autenticación: JWT con expiración y refresh token</li>
+      </ul>
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <h6>Modo offline (demo)</h6>
+          <p class="small muted">La aplicación incluye una capa demo que usa <code>localStorage</code> para simular datos cuando el backend no está disponible.</p>
+          <p>Paso: presione <strong>Simular offline</strong> (panel de demostración) para cargar datos de muestra (documento.pdf, reporte.xlsx, imagen.jpg).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentication -->
+    <section id="auth" class="mb-4">
+      <h2>1. Autenticación</h2>
+      <div class="section-heading">
+        <p class="muted">Propósito, acceso, interfaz y flujo</p>
+        <div>
+          <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#authCollapse">Ver/ocultar</button>
+        </div>
+      </div>
+
+      <div class="collapse show" id="authCollapse">
+        <h5 class="mt-3">Propósito</h5>
+        <p>Garantizar acceso seguro al sistema mediante credenciales y tokens JWT. Permite iniciar sesión, mantener sesión y salir de forma segura.</p>
+
+        <h5>Acceso</h5>
+        <ol>
+          <li>Vaya a <code>/features/auth/login.html</code> o use la UI principal.</li>
+          <li>Ingrese usuario y contraseña: <code>estudiante</code> / <code>123456</code> (demo).</li>
+          <li>En producción se recibe JWT que se almacena en <code>localStorage</code> o <code>sessionStorage</code> según política.</li>
+        </ol>
+
+        <h5>Interfaz</h5>
+        <p>La pantalla incluye: formulario de usuario/clave, checkbox "Recordarme", enlaces de ayuda y botón de "Olvidé mi contraseña" (redirige a soporte).</p>
+
+        <h5>Acciones disponibles</h5>
+        <ul>
+          <li>Login</li>
+          <li>Logout (elimina JWT y redirige a login)</li>
+          <li>Refresh token (si está configurado en backend)</li>
+          <li>Redirección automática a la última página visitada</li>
+        </ul>
+
+        <h5>Casos de uso</h5>
+        <ol>
+          <li>Usuario inicia sesión y es redirigido al dashboard.</li>
+          <li>Sesión expirada: la app intenta refrescar token; si falla, redirige al login.</li>
+        </ol>
+
+        <h5>Captura sugerida</h5>
+        <p class="muted">login.png — Formulario de inicio con mensaje de error en credenciales incorrectas.</p>
+
+        <h5>Consejos</h5>
+        <ul>
+          <li>No guarde tokens en cookies sin HttpOnly en producción.</li>
+          <li>Use <code>secure</code> y <code>SameSite</code> para cookies si aplica.</li>
+          <li>En desarrollo use credenciales demo, nunca en producción.</li>
+        </ul>
+
+        <div class="card mt-3">
+          <div class="card-body small">
+            <h6>Snippet: manejo de JWT (ejemplo)</h6>
+            <pre><code>// shared/services/apiClient.js
+const API_BASE_URL = window.API_BASE_URL || 'https://api.example.com';
+
+export function setToken(token){ localStorage.setItem('df_token', token) }
+export function getToken(){ return localStorage.getItem('df_token') }
+
+export async function apiFetch(path, opts={}){
+  const headers = opts.headers || {};
+  const token = getToken();
+  if(token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(`${API_BASE_URL}${path}`, {...opts, headers});
+  if(res.status===401) { /* handle unauthorized - redirect to login */ }
+  return res.json();
+}
+            </code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="mb-4">
+      <h2>2. Dashboard</h2>
+      <div class="collapse show" id="dashCollapse">
+        <h5>Propósito</h5>
+        <p>Ofrecer una visión rápida del estado del sistema: conteo de archivos, usuarios activos, comentarios pendientes y actividad reciente.</p>
+
+        <h5>Acceso</h5>
+        <p>Desde la navegación principal: <code>/features/dashboard/dashboard.html</code> o botón "Dashboard" en la SPA.</p>
+
+        <h5>Interfaz</h5>
+        <p>Panel con tarjetas de estadísticas, gráficos de actividad (últimos 30 días), lista de archivos recientes y accesos rápidos a módulos.</p>
+
+        <h5>Acciones disponibles</h5>
+        <ul>
+          <li>Ver métricas (archivos, usuarios, uso de almacenamiento)</li>
+          <li>Navegar a archivo específico</li>
+          <li>Filtrar por rango de fechas</li>
+          <li>Descargar reportes (CSV/PDF)</li>
+        </ul>
+
+        <h5>Casos de uso</h5>
+        <ol>
+          <li>Administrador revisa subida de archivos y su distribución por tipo.</li>
+          <li>Soporte exporta actividad de última semana para auditoría.</li>
+        </ol>
+
+        <h5>Captura sugerida</h5>
+        <p class="muted">dashboard_overview.png — Vista con tarjetas de métricas y gráfico de líneas.</p>
+
+        <div class="card mt-3">
+          <div class="card-body">
+            <h6>Ejemplo: Datos de ejemplo (offline)</h6>
+            <table class="table example-table">
+              <thead><tr><th>Métrica</th><th>Valor</th></tr></thead>
+              <tbody>
+                <tr><td>Archivos</td><td>128</td></tr>
+                <tr><td>Usuarios</td><td>24</td></tr>
+                <tr><td>Comentarios</td><td>52</td></tr>
+              </tbody>
+            </table>
+            <p class="small muted">Gráficos: implementables con Chart.js o Recharts (en frontend se prefiere recharts para React). Aquí mostramos ejemplos estáticos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- File Management -->
+    <section id="files" class="mb-4">
+      <h2>3. Gestión de archivos</h2>
+      <div class="collapse show" id="filesCollapse">
+        <h5>Propósito</h5>
+        <p>Subir, organizar, previsualizar, descargar y eliminar documentos. Permite filtros y vistas en tabla o cuadrícula.</p>
+
+        <h5>Acceso</h5>
+        <p>Ir a <code>/features/files/upload.html</code> o sección "Archivos" en la navegación.</p>
+
+        <h5>Interfaz</h5>
+        <ul>
+          <li>Área drag &amp; drop o botón de explorador</li>
+          <li>Barra de búsqueda y filtros por tipo/fecha/propietario</li>
+          <li>Switch vista: tabla / cuadrícula</li>
+          <li>Botones de acción: descargar, previsualizar, eliminar, compartir</li>
+        </ul>
+
+        <h5>Acciones disponibles</h5>
+        <ul>
+          <li>Subida (arrastrar o seleccionar)</li>
+          <li>Ver detalles del archivo (metadatos)</li>
+          <li>Descargar</li>
+          <li>Eliminar (con confirmación)</li>
+          <li>Compartir/Generar link (si el backend lo soporta)</li>
+        </ul>
+
+        <h5>Casos de uso</h5>
+        <ol>
+          <li>Subir <code>documento.pdf</code> para revisión.</li>
+          <li>Buscar <code>reporte.xlsx</code> y descargarlo para edición local.</li>
+        </ol>
+
+        <h5>Capturas</h5>
+        <p class="muted">files_list.png — listados en vista tabla y grid; file_preview.png — previsualización de PDF o imagen.</p>
+
+        <h5>Consejos</h5>
+        <ul>
+          <li>Prefiera nombres de archivo descriptivos y versión: <code>Reporte_Proyecto_v1.xlsx</code></li>
+          <li>Para uso intensivo configure lifecycle rules en Google Cloud Storage para limpieza automática</li>
+        </ul>
+
+        <div class="card mt-3">
+          <div class="card-body small">
+            <h6>Snippet: flujo de subida (frontend)</h6>
+            <pre><code>// uploadController.js (resumen)
+async function uploadFile(file){
+  const token = getToken();
+  const form = new FormData(); form.append('file', file);
+  const res = await fetch(`${API_BASE_URL}/files/upload`, {
+    method:'POST', headers:{'Authorization': `Bearer ${token}`}, body: form
+  });
+  return res.json();
+}
+            </code></pre>
+            <p class="muted small">Nota: el backend debe recibir el archivo y devolver la URL firmada o el objeto almacenado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comments system -->
+    <section id="comments" class="mb-4">
+      <h2>4. Sistema de comentarios</h2>
+      <div class="collapse show" id="commentsCollapse">
+        <h5>Propósito</h5>
+        <p>Permitir discusión y asignación de tareas directamente en archivos para seguimiento y revisión.</p>
+
+        <h5>Acceso</h5>
+        <p>En la vista de un archivo, abra la pestaña "Comentarios" o el panel lateral de comentarios.</p>
+
+        <h5>Interfaz</h5>
+        <p>Hilo de comentarios cronológico, indicador de tareas, asignados y fecha de creación. Inputs para crear/editar comentarios.</p>
+
+        <h5>Acciones disponibles</h5>
+        <ul>
+          <li>Crear comentario</li>
+          <li>Marcar como tarea</li>
+          <li>Asignar a usuario</li>
+          <li>Editar/Eliminar (solo propio o si tiene permiso)</li>
+          <li>Filtrar por tipo (comentarios / tareas)</li>
+        </ul>
+
+        <h5>Casos de uso</h5>
+        <ol>
+          <li>Revisar documento y crear comentario: "Revisar este documento".</li>
+          <li>Marcar como tarea: "Corregir formato" y asignar a "mariana@empresa.com".</li>
+        </ol>
+
+        <h5>Captura</h5>
+        <p class="muted">comments_thread.png — hilo de comentarios con tareas destacadas.</p>
+
+        <h5>Consejos</h5>
+        <ul>
+          <li>Use etiquetas y menciones para claridad: <code>@usuario</code>.</li>
+          <li>Las tareas tienen prioridad y fecha de vencimiento; marque como resuelta al completar.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Logs -->
+    <section id="logs" class="mb-4">
+      <h2>5. Logs de actividad</h2>
+      <div class="collapse show" id="logsCollapse">
+        <h5>Propósito</h5>
+        <p>Auditoría y trazabilidad: revisar acciones de usuarios, cambios en permisos, subidas y descargas.</p>
+
+        <h5>Acceso</h5>
+        <p>Menu → Logs. Recomendado para administradores y equipo de seguridad.</p>
+
+        <h5>Interfaz</h5>
+        <p>Tabla con columnas: fecha, usuario, acción, recurso, detalles. Filtros por usuario, acción y rango de fechas.</p>
+
+        <h5>Acciones disponibles</h5>
+        <ul>
+          <li>Paginación</li>
+          <li>Filtro por usuario/acción</li>
+          <li>Exportar a CSV</li>
+          <li>Buscar por fecha o texto</li>
+        </ul>
+
+        <h5>Casos de uso</h5>
+        <ol>
+          <li>Auditor: exporta logs del último mes para revisión interna.</li>
+          <li>Soporte: investigue eliminaciones accidentales y recupere información del autor.</li>
+        </ol>
+
+        <h5>Consejos</h5>
+        <ul>
+          <li>Mantenga logs en almacenamiento seguro y con políticas de retención.</li>
+          <li>Habilite alertas para acciones críticas (eliminaciones masivas, cambios de rol).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Permissions -->
+    <section id="permissions" class="mb-4">
+      <h2>6. Gestión de permisos</h2>
+      <div class="collapse show" id="permCollapse">
+        <h5>Propósito</h5>
+        <p>Control granular de accesos para proteger documentos y funciones administrativas.</p>
+
+        <h5>Acceso</h5>
+        <p>Administración → Permisos. Solo roles con privilegios pueden modificar roles y políticas.</p>
+
+        <h5>Interfaz</h5>
+        <p>Lista de usuarios, rol actual, botón para editar rol, y panel para permisos específicos (leer/subir/editar/eliminar).</p>
+
+        <h5>Acciones disponibles</h5>
+        <ul>
+          <li>Cambiar rol (admin/colaborador/usuario)</li>
+          <li>Asignar permisos a nivel de carpeta o archivo</li>
+          <li>Ver historial de cambios de permisos</li>
+        </ul>
+
+        <h5>Casos de uso</h5>
+        <ol>
+          <li>Asignar a un colaborador permisos para subir documentos pero no eliminar.</li>
+          <li>Revocar acceso a un usuario externo inmediatamente.</li>
+        </ol>
+
+        <h5>Consejos</h5>
+        <ul>
+          <li>Use el principio de menor privilegio.</li>
+          <li>Documente cambios en el historial para auditoría.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Technical info -->
+    <section id="tecnical" class="mb-4">
+      <h2>Información técnica</h2>
+      <p>Stack resumido:</p>
+      <ul>
+        <li>Frontend: HTML5, CSS3, JS ES6+, SPA modular (features/*)</li>
+        <li>Backend: Spring Boot + Kotlin, JWT, PostgreSQL</li>
+        <li>Storage: Google Cloud Storage (signed URLs para descargas seguras)</li>
+        <li>Despliegue: Render (backend) + GitHub Pages (frontend)</li>
+      </ul>
+
+      <h5 class="mt-3">Store global y offline</h5>
+      <p>El proyecto usa un store central (ej. Redux o un simple store en vanilla) para manejo de estado. En modo demo se persiste en <code>localStorage</code>.</p>
+      <pre><code>// store.js (simplificado)
+const store = {
+  user: null,
+  files: [],
+  comments: [],
+  logs: []
+}
+export default store;
+      </code></pre>
+
+      <h5>Seguridad</h5>
+      <ul>
+        <li>JWT con expiración y refresh</li>
+        <li>Validación de tipo y tamaño de archivo en backend</li>
+        <li>Signed URLs para descargas en GCS</li>
+      </ul>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section id="troubleshoot" class="mb-4">
+      <h2>Solución de problemas</h2>
+
+      <div class="accordion" id="troublesAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="ta1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#t1">No puedo iniciar sesión</button>
+          </h2>
+          <div id="t1" class="accordion-collapse collapse show" data-bs-parent="#troublesAccordion">
+            <div class="accordion-body">
+              <ol>
+                <li>Verifique usuario/contraseña (demo: <code>estudiante/123456</code>).</li>
+                <li>Revise consola del navegador para errores CORS o URL de la API.</li>
+                <li>Compruebe que el backend esté corriendo y la variable <code>API_BASE_URL</code> apunte correctamente.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="ta2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t2">Subida de archivo falla</button>
+          </h2>
+          <div id="t2" class="accordion-collapse collapse" data-bs-parent="#troublesAccordion">
+            <div class="accordion-body">
+              <ol>
+                <li>Verifique tamaño máximo y tipo en la política del backend.</li>
+                <li>Revise permisos del bucket GCS (service account correctamente configurada).</li>
+                <li>Compruebe que el archivo no esté bloqueado por otro proceso.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="ta3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t3">No veo comentarios actualizados</button>
+          </h2>
+          <div id="t3" class="accordion-collapse collapse" data-bs-parent="#troublesAccordion">
+            <div class="accordion-body">
+              <ol>
+                <li>Intente refrescar la lista manualmente o compruebe WebSocket/Server-Sent-Events si aplica.</li>
+                <li>Compruebe que su token tenga permisos para leer comentarios.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mb-4">
+      <h2>FAQ — Preguntas frecuentes</h2>
+      <dl>
+        <dt>¿Puedo usar el sistema sin internet?</dt>
+        <dd>Hay un modo offline de demostración que usa datos de muestra. Para trabajo real, necesita backend y GCS.</dd>
+
+        <dt>¿Cómo recupero un archivo eliminado?</dt>
+        <dd>Si el backend implementa soft-delete, solicite restauración desde el historial de logs. De lo contrario revise backups del bucket.</dd>
+
+        <dt>¿Qué formatos de archivo se aceptan?</dt>
+        <dd>Tipo comunes: PDF, DOCX, XLSX, PNG, JPG. El backend puede validar y filtrar tipos adicionales.</dd>
+      </dl>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mb-4">
+      <h2>Contacto y soporte</h2>
+      <p>Soporte técnico: <a href="mailto:soporte@docuflow.example.com" target="_blank" rel="noopener">soporte@docuflow.example.com</a></p>
+      <p>Documentación del backend (sugerida): enlace al repositorio y API spec (OpenAPI).</p>
+    </section>
+
+    <footer class="pt-4 mt-4 border-top small muted">
+      <div class="d-flex justify-content-between">
+        <div>DocuFlow — Guía de Usuario • Todos los derechos reservados</div>
+        <div>Versión de documento: <strong>1.0</strong></div>
+      </div>
+    </footer>
+
+  </main>
+
+  <button id="backToTop" class="btn btn-primary btn-lg rounded-circle" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Toast placeholder -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+    <div id="globalToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">DocuFlow</strong>
+        <small class="text-muted">ahora</small>
+        <button type="button" class="btn-close ms-2 mb-1" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+      <div class="toast-body">Acción completada.</div>
+    </div>
+  </div>
+
+  <!-- Minimal JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="" crossorigin="anonymous"></script>
+  <script>
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY>300) backToTop.style.display='block'; else backToTop.style.display='none';
+    });
+    backToTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Print button
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // Download HTML button (exports current document)
+    document.getElementById('downloadBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'DocuFlow_Guia_de_Usuario.html'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Simple in-page search for sections
+    function quickSearch(q){
+      q = q.trim().toLowerCase();
+      document.querySelectorAll('main section').forEach(sec=>{
+        const title = (sec.querySelector('h2')||{textContent:''}).textContent.toLowerCase();
+        sec.style.display = title.includes(q) || q==='' ? '' : 'none';
+      });
+    }
+
+    // Demo toast
+    function showToast(msg){
+      const toastEl = document.getElementById('globalToast');
+      toastEl.querySelector('.toast-body').textContent = msg;
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    }
+
+    // Keyboard shortcut: ? to show help toast
+    window.addEventListener('keydown', (e)=>{ if(e.key==='?') showToast('Atajos: ? ayuda, Ctrl+P imprimir'); });
+
+    // Small helper: collapse all sections (useful before printing)
+    function collapseAll(){ document.querySelectorAll('.collapse').forEach(c=>bootstrap.Collapse.getOrCreateInstance(c).hide()); }
+
+    // Expose some utilities for advanced users (dev console)
+    window.DocuFlowGuide = { quickSearch, showToast, collapseAll };
+
+    // On load, ensure active link highlights
+    document.querySelectorAll('aside .nav-link').forEach(a=>{
+      a.addEventListener('click', ()=>{
+        document.querySelectorAll('aside .nav-link').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+  </script>
+</body>
+</html>
